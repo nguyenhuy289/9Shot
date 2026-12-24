@@ -1,0 +1,16 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --release
+      - run: cargo build --release
+      - run: copy target\release\nineshot.exe 9Shot.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 9Shot
+          path: 9Shot.exe
